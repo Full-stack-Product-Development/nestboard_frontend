@@ -1,4 +1,4 @@
-import { useAuth } from "@clerk/react"
+import { useAuth } from "./AuthProvider"
 import { Navigate } from "react-router"
 import type { ReactNode } from "react"
 
@@ -7,9 +7,9 @@ type ProtectedRouteProps = {
 }
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { isLoaded, isSignedIn } = useAuth()
+  const { isLoading, isSignedIn } = useAuth()
 
-  if (!isLoaded) {
+  if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <p className="text-gray-500">Loading...</p>
@@ -23,3 +23,4 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   return <>{children}</>
 }
+

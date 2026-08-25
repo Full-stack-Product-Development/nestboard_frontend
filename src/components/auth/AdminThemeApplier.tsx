@@ -1,4 +1,4 @@
-import { useUser } from "@clerk/react"
+import { useAuth } from "./AuthProvider"
 import { type ReactNode, useEffect } from "react"
 
 const ADMIN_CLASS = "admin-theme"
@@ -8,15 +8,14 @@ type AdminThemeApplierProps = {
 }
 
 export function AdminThemeApplier({ children }: AdminThemeApplierProps) {
-  const { user, isLoaded } = useUser()
+  const { isAdmin, isLoading } = useAuth()
 
   useEffect(() => {
-    if (!isLoaded) return
+    if (isLoading) return
 
-    const role = (user?.publicMetadata as { role?: string } | undefined)?.role
     const root = document.documentElement
 
-    if (role === "admin") {
+    if (isAdmin) {
       root.classList.add(ADMIN_CLASS)
     } else {
       root.classList.remove(ADMIN_CLASS)
@@ -25,7 +24,8 @@ export function AdminThemeApplier({ children }: AdminThemeApplierProps) {
     return () => {
       root.classList.remove(ADMIN_CLASS)
     }
-  }, [user, isLoaded])
+  }, [isAdmin, isLoading])
 
   return <>{children}</>
 }
+
